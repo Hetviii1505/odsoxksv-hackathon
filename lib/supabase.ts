@@ -1,11 +1,11 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+// Hardcoding these directly bypasses any Next.js environment variable loading bugs!
+const supabaseUrl = "https://wofearkcmzkhlnbjuful.supabase.co"; 
+const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndvZmVhcmtjbXpraGxuYmp1ZnVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2ODUxMTQsImV4cCI6MjA5NjI2MTExNH0.y-0l94w6fYyzjoFBRroxtS0cXO34yEJ-9u_zyohCbHU";
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error('Missing Supabase environment variables in .env.local');
+if (!supabaseUrl || !supabaseUrl.startsWith('http')) {
+  throw new Error('Please paste your real Supabase Project URL inside lib/supabase.ts');
 }
 
-// This client lets your code instantly read and write to your PostgreSQL database
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
